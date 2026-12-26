@@ -1,0 +1,61 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
+<body data-bs-theme="light" class="p-5">
+
+    <label>Email</label>
+    <input type="text" class="form-control mt-3">
+
+    <label>Telefone</label>
+    <input type="text" class="form-control mt-3">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="simple-keyboard" style="position: fixed; bottom: 0; left: 0; right: 0; display: none;"></div>
+
+<script>
+  const Keyboard = window.SimpleKeyboard.default;
+  const kbEl = document.querySelector(".simple-keyboard");
+  let activeInput = null;
+
+  const keyboard = new Keyboard({
+    onChange: input => {
+      if (activeInput) activeInput.value = input;
+    }
+  });
+
+  document.querySelectorAll("input, textarea").forEach(input => {
+    input.addEventListener("focus", (e) => {
+      activeInput = e.target;
+      keyboard.setInput(activeInput.value);
+      kbEl.style.display = "block";
+    });
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest("input, textarea, .simple-keyboard")) {
+      kbEl.style.display = "none";
+    }
+  });
+</script>
+
+</body>
