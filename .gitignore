@@ -1,0 +1,6 @@
+node_modules
+
+!vendor2
+
+vendor2/*
+!vendor2/.example.dist
