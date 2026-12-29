@@ -1,11 +1,59 @@
-<link rel="stylesheet" href="popover.css">
+<button id="btn-ajuda" popovertarget="balao-ajuda" class="btn-info">?</button>
 
-<button class="btn-abrir" popovertarget="meu-popover">Abrir popover</button>
-
-<div id="meu-popover" class="meu-popover" popover>
-  <div class="popover-header">
-    <h3>Aviso importante</h3>
-    <button class="btn-fechar" popovertarget="meu-popover" popovertargetaction="hide" aria-label="Fechar">✕</button>
-  </div>
-  <p>Este popover usa apenas HTML e CSS nativos, com animação suave e desfoque no fundo.</p>
+<div id="balao-ajuda" popover class="balao">
+  <strong>Dica rápida:</strong><br>
+  Este balão abre exatamente ao lado do botão usando apenas HTML e CSS.
 </div>
+
+<style>
+  /* 1. Define o botão como a "âncora" */
+  #btn-ajuda {
+    margin-top: 100px;
+    margin-left: 100px;
+    anchor-name: --ancora-ajuda;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* 2. Posiciona o popover em relação à âncora */
+  #balao-ajuda {
+    position-anchor: --ancora-ajuda;
+    
+    /* Reseta o posicionamento centralizado padrão do popover */
+    inset: auto;
+    margin: 0;
+
+    /* Posiciona à direita do botão, alinhado verticalmente ao centro */
+    left: anchor(right);
+    top: anchor(center);
+    transform: translateY(-50%);
+    margin-left: 10px; /* Espaço para a setinha */
+
+    /* Estilo do balão */
+    background: #1e293b;
+    color: #f8fafc;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+    max-width: 240px;
+    overflow: visible; /* Permite que a seta saia da caixa */
+  }
+
+  /* 3. Setinha apontando para a esquerda (para o botão) */
+  #balao-ajuda::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 6px 6px 6px 0;
+    border-style: solid;
+    border-color: transparent #1e293b transparent transparent;
+  }
+</style>
